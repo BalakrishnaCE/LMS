@@ -48,7 +48,7 @@ import SlideContentEditor from '@/pages/ModuleEditor/edit/content-structure/Slid
 import IframeContentEditor from '@/pages/ModuleEditor/edit/content-structure/IframeContentEditor';
 import { SlidePreview } from '@/pages/ModuleEditor/contents/slide';
 import { VideoPreview } from '@/pages/ModuleEditor/contents/video';
-import { LMS_API_BASE_URL, BASE_PATH } from "@/config/routes";
+import { LMS_API_BASE_URL, LMS_FILE_BASE_URL, BASE_PATH } from '@/config/routes';
 import { reorderContentBlocks } from './utils';
 
 const contentStyles = `
@@ -686,33 +686,35 @@ export default function MainSection({
                       <ExternalLink className="w-4 h-4" />
                       Preview Module
                     </Button>
-                    <div className="flex flex-col items-end gap-0.5">
-                      <Button
-                        type="button"
-                        variant={needsIngestion ? "default" : "outline"}
-                        size="sm"
-                        disabled={!needsIngestion}
-                        onClick={() => setShowIngestConfirm(true)}
-                        className="flex items-center justify-center gap-2 transition-all"
-                      >
-                        <RefreshCw className={`w-4 h-4 ${needsIngestion ? 'animate-pulse' : ''}`} />
-                        Ingest to AI
-                      </Button>
-                      {moduleDocData?.last_injetion && (
-                        <span className="text-[11px] text-muted-foreground whitespace-nowrap">
-                          Last Injested:{" "}
-                          {(() => {
-                            const d = new Date(moduleDocData.last_injetion);
-                            const date = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
-                            let hours = d.getHours();
-                            const minutes = d.getMinutes().toString().padStart(2, "0");
-                            const ampm = hours >= 12 ? "PM" : "AM";
-                            hours = hours % 12 || 12;
-                            return `${date} ${hours}:${minutes}${ampm}`;
-                          })()}
-                        </span>
-                      )}
-                    </div>
+                    {moduleDocData?.status === "Published" && (
+                      <div className="flex flex-col items-end gap-0.5">
+                        <Button
+                          type="button"
+                          variant={needsIngestion ? "default" : "outline"}
+                          size="sm"
+                          disabled={!needsIngestion}
+                          onClick={() => setShowIngestConfirm(true)}
+                          className="flex items-center justify-center gap-2 transition-all"
+                        >
+                          <RefreshCw className={`w-4 h-4 ${needsIngestion ? 'animate-pulse' : ''}`} />
+                          Ingest to AI
+                        </Button>
+                        {moduleDocData?.last_injetion && (
+                          <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+                            Last Injested:{" "}
+                            {(() => {
+                              const d = new Date(moduleDocData.last_injetion);
+                              const date = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+                              let hours = d.getHours();
+                              const minutes = d.getMinutes().toString().padStart(2, "0");
+                              const ampm = hours >= 12 ? "PM" : "AM";
+                              hours = hours % 12 || 12;
+                              return `${date} ${hours}:${minutes}${ampm}`;
+                            })()}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </>
               )}
@@ -1079,7 +1081,7 @@ function ContentBlockEditor({ content, onSaveContent, onCancelContent, isNew, on
     // Determine base URL
     // In production: use LMS_API_BASE_URL (https://lms.noveloffice.org)
     // In development: use http://lms.noveloffice.org
-    const baseUrl = LMS_API_BASE_URL || 'http://lms.noveloffice.org';
+    const baseUrl = LMS_API_BASE_URL || LMS_FILE_BASE_URL;
     const cleanBaseUrl = baseUrl.replace(/\/$/, '');
 
     return `${cleanBaseUrl}${relativePath}`;
@@ -1112,6 +1114,42 @@ function ContentBlockEditor({ content, onSaveContent, onCancelContent, isNew, on
                 display: list-item;
               }
               .editor-text-prose p {
+                margin: 1em 0;
+              }
+              .editor-text-prose h1 {
+                font-size: 2em;
+                font-weight: 700;
+                line-height: 1.25;
+                margin: 0.67em 0;
+              }
+              .editor-text-prose h2 {
+                font-size: 1.5em;
+                font-weight: 700;
+                line-height: 1.3;
+                margin: 0.75em 0;
+              }
+              .editor-text-prose h3 {
+                font-size: 1.25em;
+                font-weight: 600;
+                line-height: 1.35;
+                margin: 0.85em 0;
+              }
+              .editor-text-prose h4 {
+                font-size: 1.1em;
+                font-weight: 600;
+                line-height: 1.4;
+                margin: 1em 0;
+              }
+              .editor-text-prose h5 {
+                font-size: 1em;
+                font-weight: 600;
+                line-height: 1.45;
+                margin: 1em 0;
+              }
+              .editor-text-prose h6 {
+                font-size: 0.9em;
+                font-weight: 600;
+                line-height: 1.5;
                 margin: 1em 0;
               }
             `}</style>
