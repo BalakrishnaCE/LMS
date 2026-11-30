@@ -81,6 +81,42 @@ export default function TextContent({
               .text-content-prose p {
                 margin: 1em 0;
               }
+              .text-content-prose h1 {
+                font-size: 2em;
+                font-weight: 700;
+                line-height: 1.25;
+                margin: 0.67em 0;
+              }
+              .text-content-prose h2 {
+                font-size: 1.5em;
+                font-weight: 700;
+                line-height: 1.3;
+                margin: 0.75em 0;
+              }
+              .text-content-prose h3 {
+                font-size: 1.25em;
+                font-weight: 600;
+                line-height: 1.35;
+                margin: 0.85em 0;
+              }
+              .text-content-prose h4 {
+                font-size: 1.1em;
+                font-weight: 600;
+                line-height: 1.4;
+                margin: 1em 0;
+              }
+              .text-content-prose h5 {
+                font-size: 1em;
+                font-weight: 600;
+                line-height: 1.45;
+                margin: 1em 0;
+              }
+              .text-content-prose h6 {
+                font-size: 0.9em;
+                font-weight: 600;
+                line-height: 1.5;
+                margin: 1em 0;
+              }
               /* Table Styles */
               .text-content-prose table {
                 border-collapse: collapse;
